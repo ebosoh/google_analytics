@@ -1,5 +1,5 @@
 // Note: The Web App URL will need to be replaced with the deployed Google Apps Script URL.
-const GAS_WEBAPP_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"; 
+const GAS_WEBAPP_URL = "https://script.google.com/a/macros/techbrain.africa/s/AKfycbzN4MIg_M8P0oiB3EaVwRl2JtzTyEkPV3h7-ZI7puPpKxMkAnw3SOktX6j5nJtPk-c/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
     const refreshBtn = document.getElementById("refreshDataBtn");
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const recommendationsList = document.getElementById('recommendationsList');
 
     const fetchData = async () => {
-        if(GAS_WEBAPP_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        if (GAS_WEBAPP_URL === "https://script.google.com/a/macros/techbrain.africa/s/AKfycbzN4MIg_M8P0oiB3EaVwRl2JtzTyEkPV3h7-ZI7puPpKxMkAnw3SOktX6j5nJtPk-c/exec") {
             alert("Please update the GAS_WEBAPP_URL in js/app.js with your Google Apps Script URL after deploying it.");
             return;
         }
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(GAS_WEBAPP_URL);
             if (!response.ok) throw new Error('Network response was not ok');
             const result = await response.json();
-            
+
             if (result.status === 'success') {
                 updateUI(result.data, result.ai);
             } else {
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             console.error("Fetch error:", error);
             // Example stub generation to see what the UI looks like when failing
-            if(confirm("Failed to fetch live data. Load sample mock data instead to preview the UI?")) {
+            if (confirm("Failed to fetch live data. Load sample mock data instead to preview the UI?")) {
                 loadMockData();
             }
         } finally {
@@ -112,12 +112,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial Load - wait 1 second for effect
     setTimeout(() => {
-        if(GAS_WEBAPP_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        if (GAS_WEBAPP_URL !== "https://script.google.com/a/macros/techbrain.africa/s/AKfycbzN4MIg_M8P0oiB3EaVwRl2JtzTyEkPV3h7-ZI7puPpKxMkAnw3SOktX6j5nJtPk-c/exec") {
             fetchData();
         } else {
             // Immediately show mock data if not configured to show a nice UI preview
             loadingOverlay.classList.add('hidden');
-            loadMockData(); 
+            loadMockData();
         }
     }, 1000);
 });
