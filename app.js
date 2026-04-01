@@ -23,10 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const recommendationsList = document.getElementById('recommendationsList');
 
     const fetchData = async () => {
-        if (GAS_WEBAPP_URL === "https://script.google.com/a/macros/techbrain.africa/s/AKfycbzN4MIg_M8P0oiB3EaVwRl2JtzTyEkPV3h7-ZI7puPpKxMkAnw3SOktX6j5nJtPk-c/exec") {
-            alert("Please update the GAS_WEBAPP_URL in js/app.js with your Google Apps Script URL after deploying it.");
-            return;
-        }
+
 
         refreshBtn.classList.add('loading');
         loadingOverlay.classList.remove('hidden');
@@ -112,12 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial Load - wait 1 second for effect
     setTimeout(() => {
-        if (GAS_WEBAPP_URL !== "https://script.google.com/a/macros/techbrain.africa/s/AKfycbzN4MIg_M8P0oiB3EaVwRl2JtzTyEkPV3h7-ZI7puPpKxMkAnw3SOktX6j5nJtPk-c/exec") {
-            fetchData();
-        } else {
-            // Immediately show mock data if not configured to show a nice UI preview
-            loadingOverlay.classList.add('hidden');
-            loadMockData();
-        }
+        fetchData();
     }, 1000);
 });
